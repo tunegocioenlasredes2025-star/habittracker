@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Hábitos · Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app page-pad-top">
+    <header class="topbar">
+      <div>
+        <div class="hi">Gestionar</div>
+        <div class="date">Mis hábitos</div>
+      </div>
+      <div class="avatar" id="avatar"></div>
+    </header>
+
+    <div id="filtros" class="seg" style="margin-bottom:16px;"></div>
+    <div id="content" class="list"></div>
+  </div>
+
+  <button class="fab" id="fab" aria-label="Nuevo hábito">+</button>
+
+  <!-- Modal -->
+  <div class="overlay" id="overlay">
+    <div class="sheet">
+      <div class="sheet-grab"></div>
+      <div class="between" style="margin-bottom:16px;">
+        <h2 id="modal-title">Nuevo hábito</h2>
+        <button class="icon-btn" id="close-modal">✕</button>
+      </div>
+      <form id="habit-form">
+        <input type="hidden" id="f-id" />
+        <label class="field"><span>Nombre del hábito</span>
+          <input id="f-nombre" placeholder="Ej: Tomar 2 L de agua" required maxlength="80" />
+        </label>
+        <label class="field"><span>Categoría</span>
+          <select id="f-categoria"></select>
+        </label>
+        <label class="field"><span>Descripción (opcional)</span>
+          <textarea id="f-desc" placeholder="¿Por qué este hábito importa?" maxlength="200"></textarea>
+        </label>
+        <label class="field"><span>Color</span></label>
+        <div class="swatches" id="f-colores" style="margin-bottom:18px;"></div>
+        <button class="btn full" type="submit">Guardar hábito</button>
+        <button class="btn ghost full danger-del" type="button" id="f-delete" style="margin-top:10px; display:none;">Eliminar hábito</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/frases.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/habitos.js"></script>
+</body>
+</html>

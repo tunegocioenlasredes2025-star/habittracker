@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Diario · Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app page-pad-top">
+    <header class="topbar">
+      <div>
+        <div class="hi">Reflexión</div>
+        <div class="date">Diario personal</div>
+      </div>
+      <div class="avatar" id="avatar"></div>
+    </header>
+
+    <label class="field"><span>Fecha</span>
+      <input type="date" id="fecha" />
+    </label>
+
+    <form id="nota-form" class="stack">
+      <div class="card">
+        <label class="field"><span>✅ ¿Qué salió bien?</span>
+          <textarea id="bien" placeholder="Lo que funcionó hoy..."></textarea></label>
+        <label class="field"><span>⚠️ ¿Qué salió mal?</span>
+          <textarea id="mal" placeholder="Lo que no salió como esperaba..."></textarea></label>
+        <label class="field"><span>💡 ¿Qué aprendí?</span>
+          <textarea id="aprendi" placeholder="Una lección de hoy..."></textarea></label>
+        <label class="field" style="margin-bottom:0;"><span>🎯 ¿Qué mejorar mañana?</span>
+          <textarea id="mejorar" placeholder="Tu enfoque para mañana..."></textarea></label>
+      </div>
+      <div class="card">
+        <label class="field" style="margin-bottom:0;"><span>📝 Notas libres</span>
+          <textarea id="libre" placeholder="Escribí lo que quieras..." style="min-height:120px;"></textarea></label>
+      </div>
+      <button class="btn full" type="submit">Guardar entrada</button>
+    </form>
+
+    <div style="margin-top:24px;">
+      <div class="card-title"><h2>Entradas anteriores</h2></div>
+      <div id="historial" class="list"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/frases.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/diario.js"></script>
+</body>
+</html>
